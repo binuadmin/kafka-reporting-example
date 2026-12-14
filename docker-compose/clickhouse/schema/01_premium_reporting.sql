@@ -47,7 +47,7 @@ SETTINGS
 -- a date range.
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS premium_reporting_raw (
-    request_timestamp    DateTime64(3) DEFAULT toDateTime64(0, 3),
+    request_timestamp    DateTime64(3),
     device_id            String DEFAULT '',
     app_id               UInt32 DEFAULT 0,
     ipv4_address         IPv4 DEFAULT toIPv4('0.0.0.0'),
@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS premium_reporting_raw (
 ) ENGINE = MergeTree()
 PARTITION BY toYYYYMMDD(request_timestamp)
 ORDER BY (app_id, ipv4_address, device_id, url, request_timestamp)
-TTL request_timestamp + INTERVAL 30 DAY
+TTL toDate(request_timestamp) + INTERVAL 30 DAY
 SETTINGS ttl_only_drop_parts = 1;
 
 
